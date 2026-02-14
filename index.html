@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Universo Azul 💙</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background: radial-gradient(circle at center, #0a0f2c, #000);
+  font-family: Arial, sans-serif;
+  color:white;
+}
+
+canvas{
+  position:absolute;
+  top:0;
+  left:0;
+}
+
+.mensaje{
+  position:absolute;
+  top:20px;
+  width:100%;
+  text-align:center;
+  font-size:20px;
+  background:rgba(255,255,255,0.1);
+  padding:10px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+}
+
+.player{
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#00bfff;
+  color:white;
+  font-weight:bold;
+  box-shadow:0 0 15px #00bfff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="mensaje">
+💙 Te Amo Muchote Mi Ojitos Brillantes 💙
+</div>
+
+<div class="player">
+<audio id="music" src="detalles.mp3"></audio>
+<button onclick="document.getElementById('music').play()">Reproducir Música 🎵</button>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+let angle = 0;
+let heartScale = 1;
+let growing = true;
+
+const phrases = [
+"Mi Reina 👑",
+"Mi Amor 💙",
+"Mi Tesoro 💛",
+"Mi Mundo 🌍",
+"Mi Niña 🥰",
+"Mi Luz ✨",
+"Infinita 💙",
+"Única 💫"
+];
+
+for(let i=0;i<1000;i++){
+  stars.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    size: Math.random()*2,
+    speed: Math.random()*0.5
+  });
+}
+
+function drawHeart(x,y,size){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(heartScale,heartScale);
+
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.bezierCurveTo(-size, -size, -size*2, size/3, 0, size);
+  ctx.bezierCurveTo(size*2, size/3, size, -size, 0, 0);
+
+  ctx.fillStyle="#00bfff";
+  ctx.shadowBlur=40;
+  ctx.shadowColor="#00bfff";
+  ctx.fill();
+  ctx.restore();
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  stars.forEach(s=>{
+    ctx.fillStyle="white";
+    ctx.fillRect(s.x,s.y,s.size,s.size);
+    s.y+=s.speed;
+    if(s.y>canvas.height){
+      s.y=0;
+      s.x=Math.random()*canvas.width;
+    }
+  });
+
+  if(growing){
+    heartScale+=0.005;
+    if(heartScale>=1.1) growing=false;
+  }else{
+    heartScale-=0.005;
+    if(heartScale<=1) growing=true;
+  }
+
+  drawHeart(canvas.width/2, canvas.height/2, 60);
+
+  angle += 0.01;
+  phrases.forEach((text,i)=>{
+    let radius = 180;
+    let a = angle + (i * (Math.PI*2/phrases.length));
+    let x = canvas.width/2 + Math.cos(a)*radius;
+    let y = canvas.height/2 + Math.sin(a)*radius;
+
+    ctx.fillStyle="#ffffff";
+    ctx.font="16px Arial";
+    ctx.fillText(text,x,y);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
